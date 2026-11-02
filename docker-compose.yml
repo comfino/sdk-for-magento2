@@ -1,0 +1,35 @@
+services:
+    sdk-for-magento2:
+        build:
+            context: ./
+            dockerfile: config/docker/Dockerfile
+        working_dir: /sdk-for-magento2
+        tty: true
+        volumes:
+            - ./:/sdk-for-magento2
+            - ~/.composer:/home/comfino/.composer
+
+    sdk-for-magento2-security:
+        build:
+            context: ./
+            dockerfile: config/docker/Dockerfile.security
+        working_dir: /sdk-for-magento2
+        volumes:
+            - ./:/sdk-for-magento2
+            - ~/.composer:/root/.composer
+
+    sdk-for-magento2-coverage:
+        build:
+            context: ./
+            dockerfile: config/docker/Dockerfile
+            args:
+                WITH_XDEBUG: "true"
+        working_dir: /sdk-for-magento2
+        tty: true
+        environment:
+            XDEBUG_MODE: coverage
+        volumes:
+            - ./:/sdk-for-magento2
+            - ~/.composer:/home/comfino/.composer
+        profiles:
+            - coverage
